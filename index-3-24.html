@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="color-scheme" content="light only"/>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#111"/>
+<title>B.M.S DECORATING</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--text:#181818;--muted:#777;--gold:#c7a76a;--gold-soft:#f7f0e2;--gold-deep:#8f6a2d;--dark:#111;--line:#e8e3d8;--green:#2D6A4F;--shadow:0 10px 30px rgba(0,0,0,.06);--radius:22px;--cream:#f2efe9;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;font-family:'Inter',Arial,sans-serif;color:#181818!important;background:#f6f4ef!important;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-color-scheme: dark){html,body{background:var(--bg);color:var(--text)}}
+.page{display:none;min-height:100vh;padding-bottom:80px}.page.active{display:block}
+.hdr{background:var(--dark);padding:20px 18px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.hdr-title{font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:1px}
+.hdr-sub{font-size:9px;color:#d6bc88;letter-spacing:3px;text-transform:uppercase;margin-top:3px}
+.total-badge{background:var(--gold);color:#fff;border:none;border-radius:14px;padding:12px 18px;font-weight:800;font-size:17px;white-space:nowrap;box-shadow:0 6px 18px rgba(199,167,106,.3)}
+.wrap{max-width:720px;margin:0 auto;padding:18px 14px 80px}
+.card{background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow);margin-bottom:16px;overflow:hidden;border:1px solid rgba(199,167,106,.12)}
+.card-head{padding:20px 22px 16px;border-bottom:3px solid var(--gold)}
+.card-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700}
+.card-sub{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+.card-body{padding:18px 22px}
+label.lbl{display:block;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+input,select,textarea{font-family:'Inter',sans-serif;font-size:15px;color:var(--text)}
+.fi{width:100%;padding:12px 14px;border:2px solid var(--gold);border-radius:12px;background:#fff;transition:border-color .2s}
+.fi:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(199,167,106,.1)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:14px;padding:14px 22px;font-family:'Inter',sans-serif;font-weight:700;font-size:14px;cursor:pointer;transition:all .18s}
+.btn:active{transform:scale(.97)}.pay-method:active{transform:scale(.98);background:var(--gold-soft);transition:all .15s}.t-btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold);color:#fff;box-shadow:0 6px 18px rgba(199,167,106,.3)}
+.btn-dark{background:var(--dark);color:#fff}
+.btn-green{background:var(--green);color:#fff}
+.btn-outline{background:transparent;border:2px solid var(--gold);color:#8f6a2d}
+.btn-full{width:100%;padding:16px;font-size:15px}
+.btn-sm{padding:9px 16px;font-size:13px;border-radius:10px}
+.row-item{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:1px solid var(--line);gap:8px}
+.qty-wrap{display:flex;align-items:center;gap:6px}
+.qb{background:#fafaf7;border:1.5px solid #ddd;border-radius:10px;width:38px;height:38px;font-size:18px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.qb:hover{border-color:var(--gold);color:var(--gold)}
+.del-btn{background:none;border:none;color:#ccc;font-size:16px;cursor:pointer;padding:4px}
+.price-field{display:inline-flex;align-items:center;gap:3px;background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:10px;padding:7px 11px;min-width:88px}
+.price-field span{color:var(--gold);font-weight:700;font-size:13px}
+.price-field input{width:55px;border:none;background:transparent;font-weight:700;font-size:14px;color:var(--text);outline:none;font-family:'Inter',sans-serif}
+.price-display{display:inline-flex;align-items:center;gap:3px;background:#fafaf7;border:1.5px solid var(--line);border-radius:10px;padding:7px 11px;min-width:88px;font-weight:700;font-size:14px;color:#8f6a2d}
+.room-block{border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:14px}
+.pkg-btns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.pkg-btn{font-size:11px;padding:6px 12px;border-radius:20px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;border:1.5px solid var(--line);background:#fff;color:var(--text);transition:all .18s;font-family:'Inter',sans-serif}
+.pkg-dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.pay-method{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px 4px;border-radius:14px;border:2px solid var(--gold);cursor:pointer;background:#faf8f3;transition:all .15s ease;min-height:70px;text-align:center}
+.pay-method.selected{border-color:#6b4a1a;background:linear-gradient(180deg,#e8d690 0%,#be9a40 100%);color:#3d2400;box-shadow:inset 0 2px 6px rgba(0,0,0,.12)}
+.mat-row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mat-row input{flex:1;border:none;border-bottom:1.5px solid var(--line);background:transparent;font-size:14px;padding:2px 4px;outline:none;font-family:'Inter',sans-serif}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.toggle{position:relative;width:48px;height:27px;flex-shrink:0}
+.toggle input{opacity:0;width:0;height:0}
+.toggle-slider{position:absolute;inset:0;background:#ddd;border-radius:27px;cursor:pointer;transition:.3s}
+.toggle-slider:before{content:'';position:absolute;width:21px;height:21px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.toggle input:checked+.toggle-slider{background:var(--gold)}
+.toggle input:checked+.toggle-slider:before{transform:translateX(21px)}
+.sum-row{display:flex;justify-content:space-between;padding:6px 0;font-size:14px}
+.sum-pkg{display:flex;justify-content:space-between;padding:3px 0 3px 16px;font-size:13px}
+.sched-box{background:var(--bg);border-radius:14px;padding:14px 16px;margin-top:14px;border:1px solid var(--line)}
+.sched-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+.sched-row:last-child{border-bottom:none}
+.q-dark{background:var(--dark);border-radius:var(--radius);padding:26px;margin-bottom:14px}
+.q-white{background:#fff;border-radius:var(--radius);padding:20px 24px;margin-bottom:14px;border:1px solid var(--line)}
+.q-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;padding-bottom:10px;border-bottom:3px solid var(--gold);margin-bottom:14px}
+.q-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.q-row:last-child{border-bottom:none}
+.q-total{background:var(--dark);border-radius:var(--radius);padding:22px 26px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.tc-item{display:flex;align-items:flex-start;gap:8px;padding:5px 0;font-size:12px;line-height:1.6}
+#sig-canvas{width:100%;height:150px;border:2px dashed var(--line);border-radius:12px;background:#fafaf8;display:block;touch-action:none;cursor:crosshair}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:var(--dark);color:#fff;padding:13px 26px;border-radius:12px;font-size:14px;font-weight:600;z-index:999;display:none;white-space:nowrap;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.toast.show{display:block}
+#login-screen{position:fixed;inset:0;background:linear-gradient(160deg,#111 0%,#1c1c1c 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:999;padding:30px}
+#login-screen.hidden{display:none}
+.login-box{background:#fff;border-radius:24px;padding:34px 28px;width:100%;max-width:340px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.admin-badge{position:fixed;bottom:18px;right:18px;background:var(--gold);color:#fff;border:none;border-radius:12px;padding:10px 16px;font-size:12px;font-weight:700;cursor:pointer;z-index:50;box-shadow:0 4px 14px rgba(199,167,106,.35);font-family:'Inter',sans-serif}
+@media print{.no-print{display:none!important}body{background:#fff}.page{display:block!important}.page:not(#page-preview){display:none!important}}
+
+/* Force light mode on all browsers/devices */
+:root{color-scheme:light}
+*{-webkit-text-fill-color:unset}
+input,select,textarea{background-color:#fff!important;color:#181818!important}
+
+@media (prefers-color-scheme: dark) {
+  html, body, .card, .card-body, .card-head, .login-box, .wrap, input, select, textarea, button {
+    background-color: unset !important;
+    color: unset !important;
+  }
+  html { background: #f6f4ef !important; }
+  body { background: #f6f4ef !important; color: #181818 !important; }
+  .card { background: #fff !important; }
+  .login-box { background: #fff !important; color: #181818 !important; }
+  input, select, textarea { background: #fff !important; color: #181818 !important; }
+}
+</style>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px">B.M.S DECORATING</div>
+    <div style="font-size:12px;color:var(--muted);margin-bottom:24px">Admin Login</div>
+    <input id="pw-input" type="password" class="fi" placeholder="Enter password" style="margin-bottom:12px" onkeydown="if(event.key==='Enter')checkPassword()"/>
+    <button class="btn btn-gold btn-full" onclick="checkPassword()">Login as Admin</button>
+    <div style="margin-top:16px;border-top:1px solid var(--line);padding-top:16px">
+      <button class="btn btn-outline btn-full" onclick="guestMode()">Continue as Customer</button>
+      <div style="font-size:11px;color:var(--muted);margin-top:8px">Select rooms & packages — prices are fixed</div>
+    </div>
+    <div id="pw-error" style="color:#C0392B;font-size:13px;margin-top:10px;display:none">Incorrect password</div>
+  </div>
+</div>
+
+<!-- BUILDER -->
+<div id="page-builder" class="page">
+  <div class="hdr">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:#fff;letter-spacing:1px">B.M.S DECORATING</div>
+      <div style="font-size:9px;color:#d6bc88;letter-spacing:3px;text-transform:uppercase;margin-top:3px">Professional Decorating Services</div>
+    </div>
+    <div class="total-badge" id="live-total">£0</div>
+  </div>
+  <div id="install-btn" style="display:none;background:var(--dark);padding:10px 18px;align-items:center;justify-content:space-between;gap:12px">
+    <div style="color:#d6bc88;font-size:13px">Add BMS to your home screen for quick access</div>
+    <button onclick="installApp()" class="btn btn-gold btn-sm" style="white-space:nowrap;flex-shrink:0">+ Install App</button>
+  </div>
+  <div class="wrap">
+
+    <!-- Customer info banner (guest only) -->
+    <div id="customer-banner" style="display:none;background:#EEF6FF;border:1.5px solid #93C5FD;border-radius:14px;padding:16px 18px;margin-bottom:14px">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+        <span style="font-size:22px">ℹ️</span>
+        <div style="font-weight:700;font-size:15px;color:#1E40AF">Pricing Template Guide</div>
+      </div>
+      <p style="font-size:13px;color:#1E40AF;line-height:1.7;margin:0">This is a <strong>customer pricing template and guideline only.</strong> All quotes are subject to a site viewing to verify your requirements and confirm exact pricing. <strong>Build your bespoke quote below.</strong></p>
+    </div>
+
+    <!-- Admin Settings (admin only) -->
+    <div class="card" id="admin-settings-card" style="display:none;border:2px solid var(--gold)">
+      <div class="card-head" style="background:#FFF8EE"><div class="card-title">Admin Settings</div><div class="card-sub">Only visible to you</div></div>
+      <div class="card-body" style="display:grid;gap:12px">
+        <div class="toggle-row">
+          <div>
+            <div style="font-weight:700;font-size:14px">💳 Secure Card Payment</div>
+            <div style="font-size:12px;color:var(--muted)">Show secure card payment button on quote</div>
+          </div>
+          <label class="toggle"><input type="checkbox" id="stripe-toggle" onchange="updateStripeSection()"/><span class="toggle-slider"></span></label>
+        </div>
+        <div id="stripe-url-row" style="display:none">
+          <label class="lbl">Secure Card Payment URL</label>
+          <input id="stripe-url" type="text" class="fi" placeholder="https://buy.stripe.com/your-link" value="https://buy.stripe.com/14AfZaein4VV00Nbocgbm00"/>
+          <div style="font-size:11px;color:var(--muted);margin-top:4px">Create a payment link at dashboard.stripe.com and paste it here</div>
+        </div>
+        <div style="border-top:1px solid var(--line);padding-top:12px">
+          <div style="font-weight:700;font-size:14px;margin-bottom:10px">🏦 Your Bank Details</div>
+          <div class="grid2" style="gap:10px">
+            <div><label class="lbl">Account Name</label><input id="bank-name" type="text" class="fi" placeholder="B.M.S Decorating"/></div>
+            <div><label class="lbl">Sort Code</label><input id="bank-sort" type="text" class="fi" placeholder="00-00-00"/></div>
+          </div>
+          <div style="margin-top:10px"><label class="lbl">Account Number</label><input id="bank-acc" type="text" class="fi" placeholder="12345678"/></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Customer Details</div></div>
+      <div class="card-body" style="display:grid;gap:12px">
+        <div class="grid2">
+          <div><label class="lbl">Full Name *</label><input id="c-name" type="text" class="fi" placeholder="Jane Smith" oninput="updateTotal()"/></div>
+          <div><label class="lbl">Phone *</label><input id="c-phone" type="tel" class="fi" placeholder="07700 000000"/></div>
+        </div>
+        <div><label class="lbl">Email</label><input id="c-email" type="email" class="fi" placeholder="jane@example.com"/></div>
+        <div><label class="lbl">Full Address – including Postcode</label><input id="c-addr" type="text" class="fi" placeholder="12 High Street, Surrey, SW1A 1AA"/></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Rooms</div><div class="card-sub">Select each room and choose a preparation package below.</div></div>
+      <div class="card-body">
+        <div id="rooms-list"></div>
+        <div id="no-rooms" style="text-align:center;padding:14px 0;color:var(--muted);font-size:14px">No rooms added yet</div>
+        <div id="add-room-panel" style="display:none;background:var(--bg);border-radius:10px;padding:14px;margin-top:10px">
+          <div class="grid2" style="margin-bottom:12px">
+            <div><label class="lbl">Room Type</label>
+              <select id="new-room-type" class="fi" onchange="updateSizeOptions()">
+                <option value="">Select...</option>
+                <option value="bedroom">Bedroom</option>
+                <option value="living">Living Room</option>
+                <option value="dining">Dining Room</option>
+                <option value="kitchen">Kitchen</option>
+                <option value="bathroom">Bathroom</option>
+                <option value="hallway">Hallway, Stairs & Landing</option>
+              </select>
+            </div>
+            <div><label class="lbl">Size</label><select id="new-room-size" class="fi"><option value="">Select...</option></select></div>
+          </div>
+          <div style="display:flex;gap:8px">
+            <button class="btn btn-gold btn-sm" onclick="addRoom()">Add Room</button>
+            <button onclick="document.getElementById('add-room-panel').style.display='none'" style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:14px">Cancel</button>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-full" style="margin-top:12px" onclick="showAddRoom()">+ Add a Room</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Package Prices</div><div class="card-sub" id="pkg-card-sub">Select a preparation package per room above.</div></div>
+      <div class="card-body" id="pkg-prices-list"></div>
+    </div>
+
+
+    <!-- Replastering -->
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">Replastering & Skimming</div>
+        <div class="card-sub">Guide prices shown — final cost confirmed after site viewing. Includes standard preparation. Heavily damaged surfaces, bonding, or additional repair work may require extra cost.</div>
+      </div>
+      <div class="card-body" style="padding-top:0">
+        <button onclick="toggleReplPanel()" class="btn btn-outline btn-full" id="repl-btn" style="margin-bottom:0">+ Add Replastering</button>
+      </div>
+      <div id="repl-body" style="display:none">
+        <div style="height:1px;background:var(--line);margin:0 18px"></div>
+        <div class="card-body" id="replastering-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">External Works</div>
+        <div class="card-sub">Final price confirmed following site inspection.</div>
+        <div style="font-size:11px;color:var(--gold-deep);margin-top:6px;font-style:italic">All works completed to a high standard using trade-quality materials.</div>
+      </div>
+      <div class="card-body" style="padding-top:0">
+        <button onclick="toggleExtWorksPanel()" class="btn btn-outline btn-full" id="ext-works-btn" style="margin-bottom:0">+ Add External Works</button>
+      </div>
+      <div id="ext-works-body" style="display:none">
+        <div style="height:1px;background:var(--line);margin:0 18px"></div>
+        <div class="card-body" id="ext-works-list"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Extras</div><div class="card-sub">These are guide prices shown — final pricing confirmed after your site visit. Prices vary depending on size, condition and level of preparation required.</div></div>
+      <div class="card-body">
+        <div id="extras-list"></div>
+        <div id="custom-extra-panel" style="margin-top:14px;background:var(--bg);border-radius:10px;padding:14px">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Add Custom Extra</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <input id="new-ex-label" type="text" class="fi" placeholder="e.g. Gloss skirting boards" style="flex:2;min-width:120px"/>
+            <div class="price-field"><span>£</span><input id="new-ex-price" type="number" min="0" placeholder="0"/></div>
+            <input id="new-ex-unit" type="text" class="fi" placeholder="e.g. per day, per room..." style="max-width:140px"/>
+            <button class="btn btn-gold btn-sm" onclick="addCustomExtra()">+ Add</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Materials</div><div class="card-sub">All materials are trade-quality, selected to ensure a durable, professional finish.</div></div>
+      <div class="card-body">
+        <div id="mat-supply-toggle" style="display:none;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div>
+              <div style="font-weight:700;font-size:15px">Customer-supplied materials</div>
+              <div style="font-size:12px;color:var(--muted);margin-top:2px">Toggle to exclude materials from your quotation</div>
+            </div>
+            <label class="toggle"><input type="checkbox" id="mat-own-toggle" onchange="toggleOwnMaterials(this.checked)"/><span class="toggle-slider"></span></label>
+          </div>
+          <div id="mat-own-msg" style="display:none;margin-top:10px;background:#F0FFF4;border:1px solid #C3E6CB;border-radius:8px;padding:10px 12px;font-size:13px;color:var(--green)">✓ Materials excluded from your quotation — customer-supplied.</div>
+        </div>
+        <div id="mat-list"></div>
+        <div id="add-mat-panel" style="display:flex;gap:8px;margin-top:12px">
+          <input id="new-mat" type="text" class="fi" placeholder="e.g. 5L Farrow & Ball Cornforth White..." style="flex:1" onkeydown="if(event.key==='Enter')addMaterial()"/>
+          <button class="btn btn-gold btn-sm" onclick="addMaterial()">+ Add</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Materials Summary -->
+    <div class="card" id="mat-cost-card">
+      <div class="card-head">
+        <div class="card-title">Materials Summary</div>
+        <div class="card-sub">Total materials cost for this project.</div>
+      </div>
+      <div class="card-body">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+          <div>
+            <label class="lbl">Materials Total</label>
+            <div class="price-field" style="min-width:130px"><span>£</span><input id="mat-cost" type="number" min="0" placeholder="0" value="250" oninput="updateTotal()" style="width:80px"/></div>
+          </div>
+          <div style="font-size:13px;color:var(--muted);margin-top:18px">Included in your total quotation</div>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Notes</div></div>
+      <div class="card-body" style="padding:16px">
+        <textarea id="c-notes" class="fi" rows="4" placeholder="Access details, colour choices, parking arrangements, and any special requirements or known issues..." style="resize:vertical;border:2px solid var(--gold);border-radius:12px;padding:14px;width:100%;font-size:14px;background:#fafaf7;"></textarea>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-head"><div class="card-title">Payment Method</div><div class="card-sub">Select your preferred payment method (confirmed on acceptance).</div></div>
+      <div class="card-body">
+        <div style="display:flex;gap:10px">
+          <div class="pay-method" id="pm-cash" onclick="selectPayment('cash')"><div style="font-size:15px;font-weight:700">Cash</div><div id="pm-cash-badge" style="display:none;font-size:9px;color:#a07840;font-weight:500;opacity:0.7;margin-top:4px">✓ Selected</div></div>
+          <div class="pay-method" id="pm-bank" onclick="selectPayment('bank')"><div style="font-size:13px;font-weight:700;line-height:1.3;text-align:center">Bank<br>Transfer</div><div id="pm-bank-badge" style="display:none;font-size:9px;color:#a07840;font-weight:500;opacity:0.7;margin-top:4px">✓ Selected</div></div>
+          <div class="pay-method" id="pm-card" onclick="selectPayment('card')"><div style="font-size:15px;font-weight:700">Card</div><div id="pm-card-badge" style="display:none;font-size:9px;color:#a07840;font-weight:500;opacity:0.7;margin-top:4px">✓ Selected</div></div>
+        </div>
+        <p style="font-size:12px;color:var(--muted);margin-top:20px;text-align:center;font-style:italic">Payment confirmed upon acceptance of quotation.</p>
+      </div>
+    </div>
+
+    <div class="card" style="border:2px solid var(--gold);margin-top:28px">
+      <div style="padding:13px 18px;background:#111111"><span style="font-family:'Playfair Display',serif;font-size:16px;color:#F7F7F5;font-weight:700">Quote Summary</span></div>
+      <div class="card-body">
+        <div id="summary-lines"></div>
+        <div style="display:flex;justify-content:space-between;border-top:2px solid var(--gold);margin-top:10px;padding-top:12px">
+          <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:17px">Total Investment</span>
+          <span style="font-family:'Playfair Display',serif;font-weight:700;font-size:22px;color:var(--gold)" id="summary-total">£0</span>
+        </div>
+        <div id="sched-box" class="sched-box" style="display:none">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:10px">Payment Schedule</div>
+          <div class="sched-row"><div><div style="font-size:13px;font-weight:700;color:var(--green)">20% Deposit</div><div style="font-size:11px;color:var(--muted)">To secure booking</div></div><div style="font-size:16px;font-weight:700;color:var(--green)" id="s-dep"></div></div>
+          <div class="sched-row"><div><div style="font-size:13px;font-weight:700;color:var(--gold)">First Instalment</div><div style="font-size:11px;color:var(--muted)">Due on commencement</div></div><div style="font-size:16px;font-weight:700;color:var(--gold)" id="s-inst1"></div></div>
+          <div class="sched-row"><div><div style="font-size:13px;font-weight:700;color:#111111">Final Instalment</div><div style="font-size:11px;color:var(--muted)">Due upon completion</div></div><div style="font-size:16px;font-weight:700;color:#111111" id="s-inst2"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <p style="text-align:center;font-size:12px;color:var(--muted);margin-bottom:12px;font-style:italic">Subject to terms and conditions.</p>
+    <button class="btn btn-gold btn-full" id="gen-btn" onclick="generateQuote()" style="margin-bottom:8px;opacity:0.4" disabled>Generate Quote & Get Signature →</button>
+    <div id="gen-hint" style="text-align:center;font-size:12px;color:var(--muted)">Add at least one room and customer name to continue</div>
+  </div>
+</div>
+
+<!-- PREVIEW -->
+<div id="page-preview" class="page">
+  <div class="hdr no-print">
+    <button onclick="showPage('builder')" style="background:none;border:none;color:#aaa;font-size:15px;cursor:pointer">← Edit</button>
+    <span style="font-family:'Playfair Display',serif;color:var(--gold);font-weight:700">Quote Preview</span>
+    <button onclick="window.print()" class="btn btn-gold btn-sm">🖨️ PDF</button>
+  </div>
+  <div class="wrap" id="quote-output"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const ADMIN_PASSWORD = 'bms2024';
+let isAdmin = false;
+
+const ROOMS = {
+  bedroom:{label:'Bedroom',icon:'',sizes:{small:400,medium:500,large:600,xlarge:700}},
+  living:{label:'Living Room',icon:'',sizes:{small:500,medium:600,large:700,xlarge:800}},
+  dining:{label:'Dining Room',icon:'',sizes:{small:475,medium:575,large:675,xlarge:775}},
+  kitchen:{label:'Kitchen',icon:'',sizes:{small:425,medium:525,large:625,xlarge:725}},
+  bathroom:{label:'Bathroom',icon:'',sizes:{small:300,medium:400,large:500,xlarge:600}},
+  hallway:{label:'Hallway, Stairs & Landing',icon:'',sizes:{small:1000,medium:1100,large:1200,xlarge:1300}},
+};
+const SZ={small:'Small',medium:'Medium',large:'Large',xlarge:'X Large'};
+
+let pkgs=[
+  {id:'bronze',label:'Bronze',color:'#CD7F32',price:150,desc:'Basic preparation, sanding woodwork, fill cracks.'},
+  {id:'silver',label:'Silver',color:'#A8A9AD',price:250,desc:'Mid-range prep: fill all cracks, skim-coat damaged walls & ceilings, sand woodwork, face-fill severe areas, caulk all corners.'},
+  {id:'gold',label:'Gold',color:'#C9A96E',price:350,desc:'High-quality prep: repair all cracks, smoothing coat on all walls & ceilings, sand all woodwork, two coats of filler to corners, clean all door handles, switches, sockets & glass.'},
+];
+let extras=[
+  {id:'panelling',label:'Wall Panelling',price:425,unit:'from £425 per room'},
+  {id:'stripping',label:'Wallpaper Stripping',price:375,unit:'from £375 per room'},
+  {id:'coving',label:'Coving Installation',price:300,unit:'from £300 per room'},
+  {id:'feature_wall',label:'Feature Wall',price:150,unit:'from £150 per wall'},
+];
+let replasteringTypes=[
+  {id:'skim',label:'Skimming',icon:'',sizes:[
+    {id:'small',label:'Small Room',fromP:550},
+    {id:'medium',label:'Medium Room',fromP:750},
+    {id:'large',label:'Large Room',fromP:1000},
+  ]},
+  {id:'artex',label:'Artex Ceiling',icon:'',sizes:[
+    {id:'small',label:'Small Ceiling',fromP:350},
+    {id:'medium',label:'Medium Ceiling',fromP:500},
+    {id:'large',label:'Large Ceiling',fromP:650},
+  ]},
+  {id:'hallway',label:'Staircase / Hallway',icon:'',sizes:[
+    {id:'small',label:'Small',fromP:1000},
+    {id:'medium',label:'Medium',fromP:1500},
+    {id:'large',label:'Large',fromP:2000},
+  ]},
+];
+let replasteringSelected=null; // selected type id
+let replasteringQty={}; // {typeId_sizeId: qty}
+let replasteringPrices={}; // admin overrides
+
+let extWorks=[
+  {
+    id:'ext_paint', label:'External Painting', icon:'', type:'fixed',
+    sizes:[
+      {id:'small', label:'Small Property', minP:400, maxP:600},
+      {id:'medium', label:'Medium Property', minP:600, maxP:900},
+      {id:'large', label:'Large Property', minP:900, maxP:1200},
+    ]
+  },
+  {
+    id:'ext_fascia', label:'Fascia & Soffits', icon:'', type:'fixed',
+    sizes:[
+      {id:'small', label:'Small Property', minP:300, maxP:500},
+      {id:'medium', label:'Medium Property', minP:500, maxP:800},
+      {id:'large', label:'Large Property', minP:800, maxP:1200},
+    ]
+  },
+  {
+    id:'ext_gutters', label:'Gutters & Downpipes', icon:'', type:'fixed',
+    sizes:[
+      {id:'small', label:'Small Property', minP:100, maxP:200},
+      {id:'medium', label:'Medium Property', minP:200, maxP:350},
+      {id:'large', label:'Large Property', minP:350, maxP:500},
+    ]
+  },
+  {
+    id:'ext_windows', label:'Window Frames', icon:'', type:'windows',
+    finishes:[
+      {
+        id:'oil', label:'Oil Finish', sublabel:'', icon:'🪵', desc:'Light sand, clean & oil application',
+        sizes:[
+          {id:'small', label:'Small', minP:60, maxP:90},
+          {id:'medium', label:'Medium', minP:90, maxP:130},
+          {id:'large', label:'Large', minP:130, maxP:180},
+        ]
+      },
+      {
+        id:'paint', label:'Paint Finish', sublabel:'', icon:'🎨', desc:'Prep, sand, fill, prime & 2 coats finish',
+        sizes:[
+          {id:'small', label:'Small', minP:120, maxP:180},
+          {id:'medium', label:'Medium', minP:180, maxP:250},
+          {id:'large', label:'Large', minP:250, maxP:350},
+        ]
+      },
+    ]
+  },
+  {
+    id:'ext_doors', label:'External Doors & Frames', icon:'', type:'doors',
+    finishes:[
+      {
+        id:'oil', label:'Oil Finish', sublabel:'', icon:'🪵', desc:'Light prep, clean & re-oil application',
+        sizes:[
+          {id:'standard', label:'Standard', minP:80, maxP:120},
+          {id:'french', label:'French / Bi-fold', minP:160, maxP:250},
+        ]
+      },
+      {
+        id:'paint', label:'Paint Finish', sublabel:'', icon:'🎨', desc:'Prep, sand, fill, prime & 2 coats finish',
+        sizes:[
+          {id:'standard', label:'Standard', minP:180, maxP:300},
+          {id:'french', label:'French / Bi-fold', minP:350, maxP:550},
+        ]
+      },
+    ]
+  },
+];
+let extWorksQty={};
+let extWorksSelected={};
+let extWorksPrices={};
+let extWindowsFinish=null;
+let extDoorsFinish=null;
+let extrasQty={};
+let materials=['Trade White Matt ceiling paint','Trade Durable eggshell or satinwood for woodwork','Primers and sealers','Stain blocking treatments','Fillers and surface preparation materials','Masking tapes and protection materials','Full floor protection','Premium decorating caulk','Cleaning solutions (including sugar soap)','Anti-mould treatment where required'].map((t,i)=>({id:'m'+i,text:t}));
+let rooms=[];
+let paymentMethod='bank';
+let discountPct=0;
+let discountCode='';
+const quoteRef='BMS-'+Date.now().toString().slice(-6);
+
+function checkPassword(){
+  const pw=document.getElementById('pw-input').value;
+  if(pw===ADMIN_PASSWORD){
+    isAdmin=true;
+    document.getElementById('login-screen').classList.add('hidden');
+    document.getElementById('pw-error').style.display='none';
+    initApp();
+    const badge=document.createElement('button');
+    badge.className='admin-badge no-print';
+    badge.textContent='🔑 Admin';
+    badge.onclick=()=>{if(confirm('Log out of admin?')){location.reload();}};
+    document.body.appendChild(badge);
+  } else {
+    document.getElementById('pw-error').style.display='block';
+  }
+}
+
+function guestMode(){
+  isAdmin=false;
+  document.getElementById('login-screen').classList.add('hidden');
+  initApp();
+}
+
+function initApp(){
+  if(isAdmin){
+    document.getElementById('admin-settings-card').style.display='block';
+    document.getElementById('pkg-card-sub').textContent='Edit prices here — assign a preparation package per room above.';
+  } else {
+    document.getElementById('customer-banner').style.display='block';
+    document.getElementById('custom-extra-panel').style.display='none';
+    document.getElementById('add-mat-panel').style.display='none';
+    document.getElementById('mat-cost').disabled=true;
+    document.getElementById('mat-cost').style.color='var(--muted)';
+    document.getElementById('mat-supply-toggle').style.display='block';
+  }
+  renderPkgPrices(); renderExtras(); renderExtWorks(); renderMaterials(); updateTotal(); showPage('builder');
+}
+
+function updateStripeSection(){
+  const on=document.getElementById('stripe-toggle').checked;
+  document.getElementById('stripe-url-row').style.display=on?'block':'none';
+}
+
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('page-'+id).classList.add('active');window.scrollTo(0,0);}
+
+function updateSizeOptions(){
+  const type=document.getElementById('new-room-type').value;
+  const sel=document.getElementById('new-room-size');
+  sel.innerHTML='<option value="">Select...</option>';
+  if(!type)return;
+  Object.entries(ROOMS[type].sizes).forEach(([k,v])=>{sel.innerHTML+=`<option value="${k}">${SZ[k]} — £${v}</option>`;});
+}
+
+function showAddRoom(){document.getElementById('add-room-panel').style.display='block';document.getElementById('no-rooms').style.display='none';}
+
+function addRoom(){
+  const type=document.getElementById('new-room-type').value,size=document.getElementById('new-room-size').value;
+  if(!type||!size)return toast('Select a room type and size');
+  rooms.push({id:Date.now(),type,size,qty:1,pkg:null,customPrice:null});
+  document.getElementById('new-room-type').value='';
+  document.getElementById('new-room-size').innerHTML='<option value="">Select...</option>';
+  document.getElementById('add-room-panel').style.display='none';
+  renderRooms();updateTotal();
+}
+
+function renderRooms(){
+  const el=document.getElementById('rooms-list');
+  el.innerHTML='';
+  document.getElementById('no-rooms').style.display=rooms.length?'none':'block';
+  rooms.forEach(r=>{
+    const rm=ROOMS[r.type],basePrice=rm.sizes[r.size],price=r.customPrice!=null?r.customPrice:basePrice,rPkg=pkgs.find(p=>p.id===r.pkg);
+    const div=document.createElement('div');
+    div.className='room-block';
+    const priceDisplay=isAdmin
+      ?`<div style="display:flex;align-items:center;gap:6px;margin-top:4px">
+          <span style="font-size:11px;color:var(--muted)">Price:</span>
+          <div class="price-field" style="min-width:100px"><span>£</span><input type="number" min="0" value="${price}" style="width:60px" oninput="setRoomPrice(${r.id},+this.value)"/></div>
+          ${r.customPrice!=null?`<button onclick="resetRoomPrice(${r.id})" style="background:none;border:none;color:var(--muted);font-size:11px;cursor:pointer;text-decoration:underline">Reset</button>`:''}
+        </div>`
+      :`<div style="font-size:12px;color:var(--muted);margin-top:2px">${SZ[r.size]} · £${price}</div><div style="font-size:11px;color:var(--muted);font-style:italic;margin-top:1px">Walls, ceiling &amp; woodwork</div>`;
+    div.innerHTML=`
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:10px">
+          
+          <div>
+            <div style="font-weight:700;font-size:14px">${rm.label} <span style="font-size:12px;color:var(--muted);font-weight:400">(${SZ[r.size]})</span></div>
+            ${priceDisplay}
+          </div>
+        </div>
+        <div class="qty-wrap">
+          <button class="qb" onclick="chgRoomQty(${r.id},-1)">−</button>
+          <span style="width:24px;text-align:center;font-weight:700">${r.qty}</span>
+          <button class="qb" onclick="chgRoomQty(${r.id},1)">+</button>
+          <button class="del-btn" onclick="removeRoom(${r.id})">✕</button>
+        </div>
+      </div>
+      <div class="pkg-btns">
+        <button class="pkg-btn" onclick="setRoomPkg(${r.id},null)" style="border-color:${!r.pkg?'#1A1A1A':'var(--line)'};background:${!r.pkg?'#1A1A1A':'#fff'};color:${!r.pkg?'#fff':'var(--muted)'}">No Preparation Package</button>
+        ${pkgs.map(p=>`<button class="pkg-btn" onclick="setRoomPkg(${r.id},'${p.id}')" style="border-color:${r.pkg===p.id?p.color:'var(--line)'};background:${r.pkg===p.id?p.color:'#fff'};color:${r.pkg===p.id?'#fff':'#111111'}">
+          <span class="pkg-dot" style="background:${r.pkg===p.id?'#fff':p.color}"></span>${p.label} £${p.price}</button>`).join('')}
+      </div>
+      ${rPkg?`<div style="margin-top:5px;font-size:11px;color:${rPkg.color};font-weight:700">${rPkg.label} prep: £${rPkg.price} × ${r.qty} = £${(rPkg.price*r.qty).toLocaleString()}</div>`:''}`;
+    el.appendChild(div);
+  });
+}
+
+function chgRoomQty(id,d){const r=rooms.find(x=>x.id===id);if(r){r.qty=Math.max(1,r.qty+d);renderRooms();updateTotal();}}
+function removeRoom(id){rooms=rooms.filter(x=>x.id!==id);renderRooms();updateTotal();}
+function setRoomPkg(id,pkgId){const r=rooms.find(x=>x.id===id);if(r){r.pkg=pkgId;renderRooms();updateTotal();}}
+function setRoomPrice(id,val){const r=rooms.find(x=>x.id===id);if(r){r.customPrice=val;updateTotal();}}
+function resetRoomPrice(id){const r=rooms.find(x=>x.id===id);if(r){r.customPrice=null;renderRooms();updateTotal();}}
+
+
+function renderPkgPrices(){
+  const el=document.getElementById('pkg-prices-list');
+  el.innerHTML='';
+  pkgs.forEach(p=>{
+    const priceEl=isAdmin
+      ?`<div class="price-field"><span>£</span><input type="number" min="0" value="${p.price}" onchange="pkgs.find(x=>x.id==='${p.id}').price=+this.value;renderRooms();updateTotal()"/></div>`
+      :`<div class="price-display"><span style="color:var(--gold);font-weight:700;margin-right:3px">£</span>${p.price}</div>`;
+    el.innerHTML+=`<div class="row-item" style="gap:10px;align-items:flex-start">
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:14px">
+          <span style="width:12px;height:12px;border-radius:50%;background:${p.color};display:inline-block;flex-shrink:0"></span>${p.label} Package
+        </div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px">${p.desc}</div>
+      </div>${priceEl}</div>`;
+  });
+}
+
+function renderExtras(){
+  const el=document.getElementById('extras-list');
+  el.innerHTML='';
+  extras.forEach(ex=>{
+    const qty=extrasQty[ex.id]||0;
+    const priceEl=isAdmin
+      ?`<div class="price-field"><span>£</span><input type="number" min="0" value="${ex.price}" onchange="extras.find(x=>x.id==='${ex.id}').price=+this.value;updateTotal()"/></div>`
+      :`<div class="price-display"><span style="color:var(--gold);font-weight:700;margin-right:3px">£</span>${ex.price}</div>`;
+    const delBtn=isAdmin?`<button class="del-btn" onclick="removeExtra('${ex.id}')">✕</button>`:'';
+    const labelEl=isAdmin
+      ?`<input type="text" value="${ex.label.replace(/"/g,'&quot;')}" style="font-weight:700;font-size:14px;border:none;border-bottom:1.5px solid var(--line);background:transparent;outline:none;width:100%;font-family:'Inter',sans-serif;padding:2px 0" oninput="extras.find(x=>x.id==='${ex.id}').label=this.value"/>`
+      :`<div style="font-weight:600;font-size:14px">${ex.label}</div>`;
+    const unitEl=isAdmin
+      ?`<input type="text" value="${ex.unit.replace(/"/g,'&quot;')}" style="font-size:11px;color:var(--muted);border:none;border-bottom:1px dashed var(--line);background:transparent;outline:none;width:100%;font-family:'Inter',sans-serif;padding:1px 0;margin-top:3px" placeholder="e.g. per room, per day..." oninput="extras.find(x=>x.id==='${ex.id}').unit=this.value"/>`
+      :`<div style="font-size:11px;color:var(--muted)">${ex.unit}</div>`;
+    el.innerHTML+=`<div class="row-item" style="gap:8px">
+      <div style="flex:1">${labelEl}${unitEl}</div>
+      ${priceEl}
+      <div class="qty-wrap">
+        <button class="qb" onclick="chgExQty('${ex.id}',-1)">−</button>
+        <span style="width:22px;text-align:center;font-weight:700;font-size:14px">${qty}</span>
+        <button class="qb" onclick="chgExQty('${ex.id}',1)">+</button>
+        ${delBtn}
+      </div></div>`;
+  });
+}
+
+function chgExQty(id,d){const n=Math.max(0,(extrasQty[id]||0)+d);if(n===0)delete extrasQty[id];else extrasQty[id]=n;renderExtras();updateTotal();}
+function removeExtra(id){if(!isAdmin)return;extras=extras.filter(x=>x.id!==id);delete extrasQty[id];renderExtras();updateTotal();}
+
+function renderExtWorks(){
+  const el=document.getElementById('ext-works-list');
+  el.innerHTML='';
+  extWorks.forEach(w=>{
+    let html=`<div style="padding:12px 0;border-bottom:1px solid var(--line)">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <div style="font-weight:600;font-size:15px;letter-spacing:.2px">${w.label}</div>
+      </div>`;
+
+    if(w.type==='fixed'){
+      // Radio-style — select one property size or none
+      const selected=extWorksSelected[w.id]||null;
+      w.sizes.forEach(s=>{
+        const key=w.id+'_'+s.id;
+        const isSelected=selected===s.id;
+        const adminPrice=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((s.minP+s.maxP)/2);
+        const priceEl=isAdmin
+          ?`<div class="price-field" style="min-width:90px"><span>£</span><input type="number" min="0" value="${adminPrice}" style="width:55px" oninput="extWorksPrices['${key}']=+this.value;updateTotal()"/></div>`
+          :`<div style="font-size:12px;color:var(--muted);text-align:right">From £${s.minP}–£${s.maxP}</div>`;
+        html+=`<div onclick="selectExtWork('${w.id}','${s.id}')" style="display:flex;align-items:center;gap:8px;padding:8px 10px 8px 28px;border-top:1px dashed #F0EDE8;border-radius:8px;cursor:pointer;background:${isSelected?'#FFF8EE':'transparent'}">
+          <div style="width:18px;height:18px;border-radius:50%;border:2px solid ${isSelected?'var(--gold)':'#ccc'};background:${isSelected?'var(--gold)':'#fff'};flex-shrink:0;display:flex;align-items:center;justify-content:center">
+            ${isSelected?'<div style="width:8px;height:8px;border-radius:50%;background:#fff"></div>':''}
+          </div>
+          <div style="flex:1;font-size:13px;color:#444">${s.label}</div>
+          ${priceEl}
+        </div>`;
+      });
+      if(selected){
+        html+=`<div style="padding:6px 10px 0 28px"><button onclick="selectExtWork('${w.id}',null)" style="background:none;border:none;color:var(--muted);font-size:12px;cursor:pointer;text-decoration:underline">Remove</button></div>`;
+      }
+    } else if(w.type==='windows'||w.type==='doors'){
+      const finishState=w.type==='windows'?extWindowsFinish:extDoorsFinish;
+      html+=`<div style="display:flex;gap:8px;padding:0 0 10px 0">`;
+      w.finishes.forEach(f=>{
+        const sel=finishState===f.id;
+        html+=`<button onclick="selectFinish('${w.id}','${f.id}')" style="flex:1;padding:18px 8px;border-radius:14px;border:2px solid ${sel?'var(--gold)':'var(--line)'};background:${sel?'var(--gold-soft)':'#fafaf8'};cursor:pointer;text-align:center;font-family:'Inter',sans-serif;transition:all .2s">
+          <div style="font-weight:600;font-size:13px;margin-top:6px;color:${sel?'#8f6a2d':'#111111'}">${f.label}</div>
+          ${f.sublabel?`<div style="font-size:11px;color:var(--muted)">${f.sublabel}</div>`:''}
+          ${sel?`<div style="font-size:9px;color:#a07840;font-weight:500;opacity:0.7;margin-top:4px">✓ Selected</div>`:''}
+        </button>`;
+      });
+      html+=`</div>`;
+      if(finishState){
+        const f=w.finishes.find(x=>x.id===finishState);
+        html+=`<div style="font-size:11px;color:var(--muted);padding:4px 0 8px;font-style:italic">${f.desc}</div>`;
+        f.sizes.forEach(s=>{
+          const key=w.id+'_'+f.id+'_'+s.id;
+          const qty=extWorksQty[key]||0;
+          const adminPrice=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((s.minP+s.maxP)/2);
+          const priceEl=isAdmin
+            ?`<div class="price-field" style="min-width:90px"><span>£</span><input type="number" min="0" value="${adminPrice}" style="width:55px" oninput="extWorksPrices['${key}']=+this.value;updateTotal()"/></div>`
+            :`<div style="font-size:12px;color:var(--muted);text-align:right">From £${s.minP}–£${s.maxP}<br><span style="font-size:10px">each</span></div>`;
+          html+=`<div style="display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px dashed #F0EDE8">
+            <div style="flex:1;font-size:13px;color:#444">${s.label} ${w.type==='windows'?'Window':'Door'}</div>
+            ${priceEl}
+            <div class="qty-wrap">
+              <button class="qb" onclick="chgExtQty('${key}',-1)">−</button>
+              <span style="width:22px;text-align:center;font-weight:700;font-size:14px">${qty}</span>
+              <button class="qb" onclick="chgExtQty('${key}',1)">+</button>
+            </div>
+          </div>`;
+        });
+      }
+    }
+
+    html+=`</div>`;
+    el.innerHTML+=html;
+  });
+}
+
+
+function renderReplastering(){
+  const el=document.getElementById('replastering-list');
+  if(!el)return;
+  el.innerHTML='';
+
+  // Step 1: type selector buttons
+  let html=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px">`;
+  replasteringTypes.forEach(t=>{
+    const sel=replasteringSelected===t.id;
+    html+=`<button onclick="selectReplType('${t.id}')" style="padding:18px 8px;border-radius:14px;border:2px solid ${sel?'var(--gold)':'var(--line)'};background:${sel?'var(--gold-soft)':'#fafaf7'};cursor:pointer;text-align:center;font-family:'Inter',sans-serif;transition:all .18s">
+      <div style="font-weight:700;font-size:13px;margin-top:6px;color:${sel?'#8f6a2d':'var(--text)'}">${t.label}</div>
+      ${sel?'<div style="font-size:9px;color:#a07840;font-weight:500;opacity:0.7;margin-top:4px">✓ Selected</div>':''}
+    </button>`;
+  });
+  html+=`</div>`;
+
+  // Step 2: sizes if type selected
+  if(replasteringSelected){
+    const t=replasteringTypes.find(x=>x.id===replasteringSelected);
+    t.sizes.forEach(s=>{
+      const key=t.id+'_'+s.id;
+      const qty=replasteringQty[key]||0;
+      const price=replasteringPrices[key]!=null?replasteringPrices[key]:s.fromP;
+      const priceEl=isAdmin
+        ?`<div class="price-field"><span>£</span><input type="number" min="0" value="${price}" style="width:65px" oninput="replasteringPrices['${key}']=+this.value;updateTotal()"/></div>`
+        :`<div style="text-align:right"><div style="font-weight:800;font-size:15px;color:#8f6a2d">From £${price}</div><div style="font-size:10px;color:var(--muted)">${t.id==='artex'?'per ceiling':t.id==='hallway'?'walls only — ceilings priced separately':'walls only — ceilings priced separately'}</div></div>`;
+      html+=`<div class="row-item">
+        <div style="flex:1;font-weight:600;font-size:14px">${s.label}</div>
+        ${priceEl}
+        <div class="qty-wrap">
+          <button class="qb" onclick="chgReplQty('${key}',-1)">−</button>
+          <span style="width:26px;text-align:center;font-weight:700;font-size:14px">${qty}</span>
+          <button class="qb" onclick="chgReplQty('${key}',1)">+</button>
+        </div>
+      </div>`;
+    });
+  }
+
+  el.innerHTML=html;
+}
+
+function selectReplType(id){
+  replasteringSelected=replasteringSelected===id?null:id;
+  renderReplastering();
+}
+
+function chgReplQty(key,d){
+  const n=Math.max(0,(replasteringQty[key]||0)+d);
+  if(n===0)delete replasteringQty[key];else replasteringQty[key]=n;
+  renderReplastering();updateTotal();
+}
+
+function toggleReplPanel(){
+  const body=document.getElementById('repl-body');
+  const btn=document.getElementById('repl-btn');
+  const open=body.style.display==='none';
+  body.style.display=open?'block':'none';
+  btn.textContent=open?'− Hide Replastering':'+ Add Replastering';
+  if(open)renderReplastering();
+}
+
+function toggleExtWorksPanel(){
+  const body=document.getElementById('ext-works-body');
+  const btn=document.getElementById('ext-works-btn');
+  const open=body.style.display==='none';
+  body.style.display=open?'block':'none';
+  btn.textContent=open?'− Hide External Works':'+ Add External Works';
+}
+
+function selectFinish(wId, finishId){
+  const other=finishId==='oil'?'paint':'oil';
+  Object.keys(extWorksQty).forEach(k=>{if(k.startsWith(wId+'_'+other))delete extWorksQty[k];});
+  if(wId==='ext_windows'){
+    extWindowsFinish=extWindowsFinish===finishId?null:finishId;
+  } else {
+    extDoorsFinish=extDoorsFinish===finishId?null:finishId;
+  }
+  renderExtWorks();
+  updateTotal();
+}
+
+function selectExtWork(wId, sId){
+  if(sId===null){delete extWorksSelected[wId];}
+  else{extWorksSelected[wId]=sId;}
+  renderExtWorks();
+  updateTotal();
+}
+
+function chgExtQty(key,d){
+  const n=Math.max(0,(extWorksQty[key]||0)+d);
+  if(n===0)delete extWorksQty[key];else extWorksQty[key]=n;
+  renderExtWorks();
+  updateTotal();
+}
+function addCustomExtra(){
+  if(!isAdmin)return;
+  const label=document.getElementById('new-ex-label').value.trim();
+  const price=+document.getElementById('new-ex-price').value||0;
+  const unit=document.getElementById('new-ex-unit').value;
+  if(!label)return toast('Enter a name for the extra');
+  const id='c_'+Date.now();
+  extras.push({id,label,price,unit});extrasQty[id]=1;
+  document.getElementById('new-ex-label').value='';document.getElementById('new-ex-price').value='';document.getElementById('new-ex-unit').value='';
+  renderExtras();updateTotal();
+}
+
+function renderMaterials(){
+  const el=document.getElementById('mat-list');el.innerHTML='';
+  materials.forEach(m=>{
+    const row=document.createElement('div');row.className='mat-row';
+    if(isAdmin){
+      row.innerHTML=`<span style="color:var(--green);font-weight:700;font-size:14px;flex-shrink:0">✓</span>
+        <input type="text" value="${m.text.replace(/"/g,'&quot;')}" oninput="materials.find(x=>x.id==='${m.id}').text=this.value"/>
+        <button class="del-btn" onclick="removeMat('${m.id}')">✕</button>`;
+    } else {
+      row.innerHTML=`<span style="color:var(--green);font-weight:700;font-size:14px;flex-shrink:0">✓</span><span style="font-size:14px;flex:1">${m.text}</span>`;
+    }
+    el.appendChild(row);
+  });
+}
+function removeMat(id){if(!isAdmin)return;materials=materials.filter(x=>x.id!==id);renderMaterials();}
+function addMaterial(){if(!isAdmin)return;const v=document.getElementById('new-mat').value.trim();if(!v)return;materials.push({id:'m_'+Date.now(),text:v});document.getElementById('new-mat').value='';renderMaterials();}
+
+function toggleOwnMaterials(on){
+  const input=document.getElementById('mat-cost');
+  const msg=document.getElementById('mat-own-msg');
+  if(on){
+    input.dataset.prev=input.value;
+    input.value=0;
+  } else {
+    input.value=input.dataset.prev||250;
+  }
+  msg.style.display=on?'block':'none';
+  document.getElementById('mat-list').style.display=on?'none':'block';
+  const matCostCard=document.getElementById('mat-cost-card');
+  if(matCostCard)matCostCard.style.display=on?'none':'block';
+  updateTotal();
+}
+
+function selectPayment(id){
+  paymentMethod=paymentMethod===id?null:id;
+  ['cash','bank','card'].forEach(m=>{
+    document.getElementById('pm-'+m).classList.toggle('selected',paymentMethod===m);
+    document.getElementById('pm-'+m+'-badge').style.display=paymentMethod===m?'block':'none';
+  });
+}
+
+function getExtWorkByKey(key){
+  // Handle windows/doors finish types: key = ext_windows_oil_small or ext_doors_paint_standard
+  for(const w of extWorks){
+    if(w.type==='windows'||w.type==='doors'){
+      if(key.startsWith(w.id+'_')){
+        const rest=key.replace(w.id+'_','').split('_');
+        const fId=rest[0], sId=rest[1];
+        const f=w.finishes.find(x=>x.id===fId);
+        if(!f)continue;
+        const s=f.sizes.find(x=>x.id===sId);
+        if(!s)continue;
+        return{w,f,s,label:`${w.label} — ${f.label} (${s.label})`};
+      }
+    } else if(w.type==='fixed'||w.type==='qty'){
+      for(const s of w.sizes){
+        if(w.id+'_'+s.id===key)return{w,s,label:`${w.label} — ${s.label}`};
+      }
+    }
+  }
+  return null;
+}
+
+function getExtWorksTotal(){
+  let total=0;
+  for(const w of extWorks){
+    if(w.type==='fixed'){
+      const sId=extWorksSelected[w.id];
+      if(!sId)continue;
+      const key=w.id+'_'+sId;
+      const s=w.sizes.find(x=>x.id===sId);
+      if(!s)continue;
+      const price=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((s.minP+s.maxP)/2);
+      total+=price;
+    }
+  }
+  Object.entries(extWorksQty).forEach(([key,qty])=>{
+    const hit=getExtWorkByKey(key);
+    if(!hit)return;
+    const s=hit.s;
+    const price=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((s.minP+s.maxP)/2);
+    total+=price*qty;
+  });
+  return total;
+}
+
+function getGrand(){
+  const rt=rooms.reduce((s,r)=>s+((r.customPrice!=null?r.customPrice:ROOMS[r.type].sizes[r.size])*r.qty),0);
+  const pt=rooms.reduce((s,r)=>{const p=pkgs.find(x=>x.id===r.pkg);return s+(p?p.price*r.qty:0);},0);
+  const et=Object.entries(extrasQty).reduce((s,[id,q])=>{const e=extras.find(x=>x.id===id);return s+(e?e.price*q:0);},0);
+  const mc=+(document.getElementById("mat-cost")?document.getElementById("mat-cost").value:0)||0;
+  const ew=getExtWorksTotal();
+  const subtotal=rt+pt+et+mc+ew;
+  return discountPct>0?Math.round(subtotal*(1-discountPct/100)):subtotal;
+}
+
+function getSubtotal(){
+  const rt=rooms.reduce((s,r)=>s+((r.customPrice!=null?r.customPrice:ROOMS[r.type].sizes[r.size])*r.qty),0);
+  const pt=rooms.reduce((s,r)=>{const p=pkgs.find(x=>x.id===r.pkg);return s+(p?p.price*r.qty:0);},0);
+  const et=Object.entries(extrasQty).reduce((s,[id,q])=>{const e=extras.find(x=>x.id===id);return s+(e?e.price*q:0);},0);
+  const mc=+(document.getElementById("mat-cost")?document.getElementById("mat-cost").value:0)||0;
+  const ew=getExtWorksTotal();
+  return rt+pt+et+mc+ew;
+}
+
+function applyDiscount(){
+  const code=document.getElementById('discount-input').value.trim().toUpperCase();
+  const msg=document.getElementById('discount-msg');
+  const clearBtn=document.getElementById('discount-clear');
+  if(!code){msg.style.display='block';msg.style.color='#C0392B';msg.textContent='Please enter a discount code.';return;}
+  const match=code.match(/^BMS(\d+)$/);
+  const pct=match?parseInt(match[1],10):null;
+  if(pct&&pct>0&&pct<=100){
+    discountPct=pct;
+    discountCode=code;
+    msg.style.display='block';msg.style.color='var(--green)';
+    msg.innerHTML=`✓ Code <strong>${code}</strong> applied — <strong>${pct}% off</strong> the total!`;
+    clearBtn.style.display='inline';
+    updateTotal();toast(`${pct}% discount applied!`);
+  } else {
+    msg.style.display='block';msg.style.color='#C0392B';msg.textContent='Invalid code. Please try again.';
+  }
+}
+
+function clearDiscount(){
+  discountPct=0;discountCode='';
+  document.getElementById('discount-input').value='';
+  document.getElementById('discount-msg').style.display='none';
+  document.getElementById('discount-clear').style.display='none';
+  updateTotal();toast('Discount removed.');
+}
+
+function updateTotal(){
+  const grand=getGrand();
+  document.getElementById('live-total').textContent='£'+grand.toLocaleString();
+  document.getElementById('summary-total').textContent='£'+grand.toLocaleString();
+  let html='';
+  rooms.forEach(r=>{
+    const p=r.customPrice!=null?r.customPrice:ROOMS[r.type].sizes[r.size];
+    html+=`<div class="sum-row"><span>${ROOMS[r.type].label} (${SZ[r.size]})${r.qty>1?' ×'+r.qty:''}</span><span style="font-weight:700">£${(p*r.qty).toLocaleString()}</span></div>`;
+    const rPkg=pkgs.find(x=>x.id===r.pkg);
+    if(rPkg)html+=`<div class="sum-pkg" style="color:${rPkg.color}"><span>↳ ${rPkg.label} prep${r.qty>1?' ×'+r.qty:''}</span><span style="font-weight:700">£${(rPkg.price*r.qty).toLocaleString()}</span></div>`;
+  });
+  Object.entries(extrasQty).forEach(([id,q])=>{const e=extras.find(x=>x.id===id);if(e)html+=`<div class="sum-row"><span>${e.label}${q>1?' ×'+q:''}</span><span style="font-weight:700">£${(e.price*q).toLocaleString()}</span></div>`;});
+  Object.entries(replasteringQty).forEach(([key,q])=>{if(!q)return;const parts=key.split('_');const t=replasteringTypes.find(x=>x.id===parts[0]);if(!t)return;const sz=t.sizes.find(x=>x.id===parts[1]);if(!sz)return;const p=replasteringPrices[key]!=null?replasteringPrices[key]:sz.fromP;html+=`<div class="sum-row"><span>🪚 ${t.label} — ${sz.label}${q>1?' ×'+q:''}</span><span style="font-weight:700">£${(p*q).toLocaleString()}</span></div>`;});
+  // Fixed ext works
+  for(const w of extWorks){
+    if(w.type==='fixed'){
+      const sId=extWorksSelected[w.id];
+      if(!sId)continue;
+      const key=w.id+'_'+sId;
+      const s=w.sizes.find(x=>x.id===sId);
+      if(!s)continue;
+      const price=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((s.minP+s.maxP)/2);
+      html+=`<div class="sum-row"><span>${w.icon} ${w.label} — ${s.label}</span><span style="font-weight:700">£${price.toLocaleString()}</span></div>`;
+    }
+  }
+  // Qty ext works
+  Object.entries(extWorksQty).forEach(([key,qty])=>{
+    if(!qty)return;
+    const hit=getExtWorkByKey(key);
+    if(hit){
+      const price=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((hit.s.minP+hit.s.maxP)/2);
+      html+=`<div class="sum-row"><span>${hit.w.icon} ${hit.label}${qty>1?' ×'+qty:''}</span><span style="font-weight:700">£${(price*qty).toLocaleString()}</span></div>`;
+    }
+  });
+  const mc=+(document.getElementById('mat-cost')?document.getElementById('mat-cost').value:0)||0;
+  if(mc>0)html+=`<div class="sum-row"><span>Materials Summary</span><span style="font-weight:700">£${mc.toLocaleString()}</span></div>`;
+  if(discountPct>0){
+    const subtotal=getSubtotal();
+    const saving=subtotal-getGrand();
+    html+=`<div class="sum-row" style="color:var(--green)"><span>🏷️ Discount (${discountCode} — ${discountPct}% off)</span><span style="font-weight:700">−£${saving.toLocaleString()}</span></div>`;
+  }
+  document.getElementById('summary-lines').innerHTML=html;
+  const dep=Math.round(grand*.2),inst1=Math.round(grand*.4),inst2=grand-dep-inst1;
+  const sb=document.getElementById('sched-box');
+  if(grand>0){sb.style.display='block';document.getElementById('s-dep').textContent='£'+dep.toLocaleString();document.getElementById('s-inst1').textContent='£'+inst1.toLocaleString();document.getElementById('s-inst2').textContent='£'+inst2.toLocaleString();}
+  else sb.style.display='none';
+  const ok=rooms.length>0&&document.getElementById('c-name').value.trim();
+  const btn=document.getElementById('gen-btn');
+  btn.disabled=!ok;btn.style.opacity=ok?1:.4;
+  document.getElementById('gen-hint').style.display=ok?'none':'block';
+}
+
+function generateQuote(){
+  const name=document.getElementById('c-name').value.trim();
+  if(!name||!rooms.length)return toast('Add a customer name and at least one room');
+  const email=document.getElementById('c-email').value.trim();
+  const phone=document.getElementById('c-phone').value.trim();
+  const addr=document.getElementById('c-addr').value.trim();
+  const notes=document.getElementById('c-notes').value.trim();
+  const grand=getGrand();
+  const dep=Math.round(grand*.2),inst1=Math.round(grand*.4),inst2=grand-dep-inst1;
+  const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  const pm=paymentMethod;
+  const stripeOn=isAdmin&&document.getElementById('stripe-toggle')&&document.getElementById('stripe-toggle').checked;
+  const stripeUrl=stripeOn?(document.getElementById('stripe-url').value.trim()):'';
+  const bankName=isAdmin?(document.getElementById('bank-name').value.trim()):'';
+  const bankSort=isAdmin?(document.getElementById('bank-sort').value.trim()):'';
+  const bankAcc=isAdmin?(document.getElementById('bank-acc').value.trim()):'';
+
+  let html=`
+  <div class="q-dark">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:#F7F7F5">B.M.S DECORATING</div>
+        <div style="font-size:10px;color:var(--gold);letter-spacing:3px;text-transform:uppercase;margin-top:3px">Professional Decorating Services</div>
+      </div>
+      <div style="text-align:right">
+        <div style="color:var(--gold);font-weight:700;font-size:15px">QUOTE</div>
+        <div style="color:#aaa;font-size:12px;margin-top:2px">${quoteRef}</div>
+        <div style="color:#aaa;font-size:12px">${today}</div>
+      </div>
+    </div>
+    ${addr?`<div style="margin-top:14px;color:#bbb;font-size:13px">${addr}</div>`:''}
+  </div>
+
+  <div class="q-white">
+    <div class="q-title">Prepared for</div>
+    <div style="font-weight:700;font-size:16px">${name}</div>
+    ${phone?`<div style="color:var(--muted);font-size:13px;margin-top:3px">${phone}</div>`:''}
+    ${email?`<div style="color:var(--muted);font-size:13px">${email}</div>`:''}
+  </div>
+
+  <div class="q-white"><div class="q-title">Rooms Quoted</div>`;
+
+  rooms.forEach(r=>{
+    const p=r.customPrice!=null?r.customPrice:ROOMS[r.type].sizes[r.size],rPkg=pkgs.find(x=>x.id===r.pkg);
+    html+=`<div style="padding:8px 0;border-bottom:1px solid #F0EDE8">
+      <div class="q-row" style="border:none;padding:0"><span>${ROOMS[r.type].icon} ${ROOMS[r.type].label} — ${SZ[r.size]}${r.qty>1?' (×'+r.qty+')':''}</span><span style="font-weight:700">£${(p*r.qty).toLocaleString()}</span></div>
+      ${rPkg?`<div style="display:flex;justify-content:space-between;font-size:12px;color:${rPkg.color};margin-top:3px">
+        <span style="display:flex;align-items:center;gap:5px"><span style="width:8px;height:8px;border-radius:50%;background:${rPkg.color};display:inline-block"></span>${rPkg.label} Prep Package</span>
+        <span style="font-weight:700">£${(rPkg.price*r.qty).toLocaleString()}</span></div>`:''}
+    </div>`;
+  });
+  html+=`</div>`;
+
+  // Build ext works entries for quote
+  const ewLines=[];
+  for(const w of extWorks){
+    if(w.type==='fixed'){
+      const sId=extWorksSelected[w.id];
+      if(!sId)continue;
+      const key=w.id+'_'+sId;
+      const s=w.sizes.find(x=>x.id===sId);
+      if(!s)continue;
+      const price=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((s.minP+s.maxP)/2);
+      ewLines.push({icon:w.icon,label:`${w.label} — ${s.label}`,price,qty:1,minP:s.minP,maxP:s.maxP});
+    }
+  }
+  Object.entries(extWorksQty).filter(([,q])=>q>0).forEach(([key,qty])=>{
+    const hit=getExtWorkByKey(key);
+    if(hit){
+      const price=extWorksPrices[key]!=null?extWorksPrices[key]:Math.round((hit.s.minP+hit.s.maxP)/2);
+      ewLines.push({icon:hit.w.icon,label:hit.label,price,qty,minP:hit.s.minP,maxP:hit.s.maxP});
+    }
+  });
+  if(ewLines.length){
+    html+=`<div class="q-white"><div class="q-title">🏠 External Works</div>`;
+    ewLines.forEach(l=>{
+      html+=`<div class="q-row"><span>${l.icon} ${l.label}${l.qty>1?' (×'+l.qty+')':''}</span><span style="font-weight:700">£${(l.price*l.qty).toLocaleString()}</span></div>`;
+      if(!isAdmin)html+=`<div style="font-size:11px;color:var(--muted);padding-bottom:4px">Estimate range: £${l.minP}–£${l.maxP} · Subject to site visit</div>`;
+    });
+    html+=`</div>`;
+  }
+
+  const exEntries=Object.entries(extrasQty);
+  const replEntries=Object.entries(replasteringQty).filter(([,q])=>q>0);
+  if(replEntries.length){
+    html+=`<div class="q-white"><div class="q-title">Replastering</div>`;
+    replEntries.forEach(([key,q])=>{const parts=key.split('_');const t=replasteringTypes.find(x=>x.id===parts[0]);if(!t)return;const sz=t.sizes.find(x=>x.id===parts[1]);if(!sz)return;const p=replasteringPrices[key]!=null?replasteringPrices[key]:sz.fromP;html+=`<div class="q-row"><span>${t.label} — ${sz.label}${q>1?' ×'+q:''}</span><span style="font-weight:700">£${(p*q).toLocaleString()}</span></div>`;if(!isAdmin)html+=`<div style="font-size:11px;color:var(--muted);padding-bottom:4px">From £${p} · Subject to site visit</div>`;});
+    html+=`</div>`;
+  }
+
+  if(exEntries.length){
+    html+=`<div class="q-white"><div class="q-title">Additional Works</div>`;
+    exEntries.forEach(([id,q])=>{const e=extras.find(x=>x.id===id);if(e)html+=`<div class="q-row"><span>${e.label}${q>1?' ×'+q:''}</span><span style="font-weight:700">£${(e.price*q).toLocaleString()}</span></div>`;});
+    html+=`</div>`;
+  }
+
+  if(materials.length){
+    html+=`<div class="q-white"><div class="q-title">Materials Included</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px">`;
+    materials.forEach(m=>{html+=`<div style="font-size:13px;color:#555;display:flex;align-items:flex-start;gap:6px"><span style="color:var(--green);font-weight:700;flex-shrink:0">✓</span>${m.text}</div>`;});
+    html+=`</div></div>`;
+  }
+
+  const mc=+(document.getElementById('mat-cost').value)||0;
+  if(mc>0)html+=`<div class="q-white"><div class="q-title">Materials Summary</div><div class="q-row"><span>Total materials for this job</span><span style="font-weight:700">£${mc.toLocaleString()}</span></div></div>`;
+  if(discountPct>0){
+    const subtotal=getSubtotal();
+    const saving=subtotal-grand;
+    html+=`<div class="q-white" style="border:2px solid var(--green)"><div class="q-title" style="color:var(--green)">Discount Applied</div>
+      <div class="q-row"><span>Original total</span><span style="font-weight:700;text-decoration:line-through;color:var(--muted)">£${subtotal.toLocaleString()}</span></div>
+      <div class="q-row" style="color:var(--green)"><span>${discountPct}% discount</span><span style="font-weight:700">−£${saving.toLocaleString()}</span></div>
+    </div>`;
+  }
+  if(notes)html+=`<div class="q-white" style="background:#FFFDF7;border:1px solid #F0E8CC"><div class="q-title">Notes</div><div style="font-size:14px;color:#555;line-height:1.7">${notes}</div></div>`;
+
+  html+=`
+  <div class="q-total">
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:20px;color:#F7F7F5;font-weight:700">Total Quote</div>
+      <div style="font-size:11px;color:#888;margin-top:3px">Inclusive of all works listed above</div>
+    </div>
+    <div style="font-family:'Playfair Display',serif;font-size:30px;color:var(--gold);font-weight:700">£${grand.toLocaleString()}</div>
+  </div>
+
+  <div class="q-white">
+    <div class="q-title">Payment Schedule</div>
+    ${[{l:'20% Deposit',s:'Required to secure your booking',a:dep,c:'var(--green)',i:''},{l:'First Instalment',s:'Due on commencement',a:inst1,c:'var(--gold)',i:''},{l:'Final Instalment',s:'Due upon completion',a:inst2,c:'#111111',i:''}].map((p,idx)=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;${idx<2?'border-bottom:1px solid #F0EDE8':''}">
+      <div style="display:flex;align-items:center;gap:10px"><span style="font-size:20px">${p.i}</span>
+        <div><div style="font-weight:700;font-size:14px;color:${p.c}">${p.l}</div><div style="font-size:12px;color:var(--muted);margin-top:2px">${p.s}</div></div></div>
+      <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:${p.c}">£${p.a.toLocaleString()}</div>
+    </div>`).join('')}
+  </div>
+
+  <div class="q-white">
+    <div class="q-title">Payment Method</div>
+    <div style="display:flex;gap:10px">
+      ${['cash','bank','card'].map(m=>{
+        const sel=pm===m,icons={cash:'',bank:'',card:''},labs={cash:'Cash',bank:'Bank Transfer',card:'Card'};
+        return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;padding:13px 8px;border-radius:14px;border:2px solid ${sel?'var(--gold)':'var(--line)'};background:${sel?'var(--gold-soft)':'#fafaf8'}">
+          <span style="font-size:24px">${icons[m]}</span>
+          <span style="font-size:13px;font-weight:600;color:${sel?'#8f6a2d':'var(--muted)'}">${labs[m]}</span>
+          ${sel?'<span style="font-size:10px;color:var(--gold);font-weight:700">✓ AGREED</span>':''}
+        </div>`;
+      }).join('')}
+    </div>
+  </div>
+
+  <div class="q-white" style="color:var(--muted);line-height:1.8">
+    <div class="q-title">Terms & Conditions</div>
+    ${['This quote is valid for 30 days from the date above.','A 20% deposit is required to secure your booking, followed by 40% on the start day and the remaining 40% on completion day.','Deposits are non-refundable once booking is secured.','A 30-day snagging period is included from the date of completion.','Any genuine snagging items will be rectified promptly.','Snagging does not require retention or withholding of final payment.','Any unforeseen issues may require additional works at extra cost.'].map((t,i)=>`<div class="tc-item"><span style="color:var(--gold);font-weight:700;flex-shrink:0">${i+1}.</span><span>${t}</span></div>`).join('')}
+  </div>
+
+  <div class="q-white">
+    <div class="q-title">Customer Agreement</div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;line-height:1.7">By signing below, <strong>${name}</strong> agrees to the quoted works and prices outlined in this document, and authorises B.M.S DECORATING to proceed as described.</p>
+    <canvas id="sig-canvas" width="600" height="200"></canvas>
+    <div style="display:flex;justify-content:space-between;margin-top:6px">
+      <span id="sig-hint" style="font-size:12px;color:var(--muted)">Sign above using your finger</span>
+      <button id="sig-clear" onclick="clearSig()" style="display:none;background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;text-decoration:underline">Clear</button>
+    </div>
+    <div style="margin-top:16px;display:flex;gap:24px">
+      <div style="flex:1"><div style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Customer Name</div><div style="border-bottom:1.5px solid var(--line);padding-bottom:4px;font-size:14px;font-weight:600">${name}</div></div>
+      <div style="flex:1"><div style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:4px">Date</div><div style="border-bottom:1.5px solid var(--line);padding-bottom:4px;font-size:14px">${today}</div></div>
+    </div>
+  </div>
+
+  <div class="q-white">
+    <div class="q-title">How to Pay Your Deposit</div>
+    <div style="background:#F0FFF4;border-radius:10px;padding:14px;margin-bottom:12px;border:1px solid #C3E6CB">
+      <div style="font-weight:700;font-size:14px;margin-bottom:4px">Deposit Required: <span style="color:var(--green)">£${dep.toLocaleString()}</span></div>
+      <div style="font-size:12px;color:var(--muted)">20% deposit required to secure your booking</div>
+    </div>
+    ${stripeOn?`<div style="margin-bottom:12px">
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px"> Secure Card Payment</div>
+      <a href="${stripeUrl||'#'}" target="_blank" style="display:block;text-align:center;background:var(--green);color:#fff;padding:14px;border-radius:8px;font-weight:700;font-size:15px;text-decoration:none">Pay £${dep.toLocaleString()} — Secure Card Payment</a>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;text-align:center">Safe & secure — powered by Stripe</div>
+    </div>`:''}
+    ${bankName||bankAcc?`<div style="padding:14px;background:#F8F8F8;border-radius:10px;border:1px solid var(--line)">
+      <div style="font-weight:700;font-size:13px;margin-bottom:8px">Bank Transfer</div>
+      ${bankName?`<div style="font-size:13px;color:#555;margin-bottom:4px"><strong>Account Name:</strong> ${bankName}</div>`:''}
+      ${bankSort?`<div style="font-size:13px;color:#555;margin-bottom:4px"><strong>Sort Code:</strong> ${bankSort}</div>`:''}
+      ${bankAcc?`<div style="font-size:13px;color:#555;margin-bottom:4px"><strong>Account Number:</strong> ${bankAcc}</div>`:''}
+      <div style="font-size:12px;color:var(--muted);margin-top:6px">Please use your name as the payment reference.</div>
+    </div>`:''}
+  </div>
+
+  <div class="no-print" style="margin-bottom:8px">
+    <button class="btn btn-gold btn-full" style="padding:14px;font-size:16px" onclick="window.print()">🖨️ Download as PDF</button>
+  </div>
+
+  <div style="text-align:center;margin-top:20px;padding:18px;background:#fff;border-radius:14px;border-top:3px solid var(--gold)">
+    <div style="font-family:'Playfair Display',serif;font-size:16px;font-weight:700;color:#111111;margin-bottom:6px">B.M.S DECORATING</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:3px">Barry Smith</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:3px">07538 837239</div>
+    <div style="font-size:13px;color:var(--muted);margin-bottom:10px">bms.decorate@gmail.com</div>
+    <div style="font-size:11px;color:#bbb">Quote generated ${today} · Ref: ${quoteRef}</div>
+    <div style="margin-top:14px;font-size:12px;color:#888;font-style:italic;border-top:1px solid #eee;padding-top:12px">Note: This is a customer pricing template and guideline. Final pricing and payment instructions will be confirmed after a site visit.</div>
+  </div>`;
+
+  document.getElementById('quote-output').innerHTML=html;
+  showPage('preview');
+  initSig();
+}
+
+let sigDrawing=false,sigHas=false;
+function initSig(){
+  const c=document.getElementById('sig-canvas');if(!c)return;
+  const p=(e,cv)=>{const r=cv.getBoundingClientRect(),s=e.touches?e.touches[0]:e;return{x:s.clientX-r.left,y:s.clientY-r.top};};
+  const draw=(e,cv)=>{if(!sigDrawing)return;const ctx=cv.getContext('2d'),pt=p(e,cv);ctx.lineTo(pt.x,pt.y);ctx.strokeStyle='#1A1A1A';ctx.lineWidth=2.5;ctx.lineCap='round';ctx.stroke();setSigHas(true);};
+  c.addEventListener('mousedown',e=>{sigDrawing=true;const ctx=c.getContext('2d'),pt=p(e,c);ctx.beginPath();ctx.moveTo(pt.x,pt.y);});
+  c.addEventListener('mousemove',e=>draw(e,c));
+  c.addEventListener('mouseup',()=>sigDrawing=false);
+  c.addEventListener('mouseleave',()=>sigDrawing=false);
+  c.addEventListener('touchstart',e=>{e.preventDefault();sigDrawing=true;const ctx=c.getContext('2d'),pt=p(e,c);ctx.beginPath();ctx.moveTo(pt.x,pt.y);},{passive:false});
+  c.addEventListener('touchmove',e=>{e.preventDefault();draw(e,c);},{passive:false});
+  c.addEventListener('touchend',()=>sigDrawing=false);
+}
+function setSigHas(v){sigHas=v;const h=document.getElementById('sig-hint'),cl=document.getElementById('sig-clear');if(h)h.textContent=v?'✓ Signature captured':'Sign above using your finger';if(cl)cl.style.display=v?'inline':'none';}
+function clearSig(){const c=document.getElementById('sig-canvas');if(c)c.getContext('2d').clearRect(0,0,600,200);setSigHas(false);}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800);}
+
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  const btn = document.getElementById('install-btn');
+  if(btn) btn.style.display = 'flex';
+});
+
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then((choiceResult) => {
+      if(choiceResult.outcome === 'accepted') {
+        const btn = document.getElementById('install-btn');
+        if(btn) btn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    });
+  }
+}
+
+window.addEventListener('appinstalled', () => {
+  const btn = document.getElementById('install-btn');
+  if(btn) btn.style.display = 'none';
+});
+</script>
+</body>
+</html>
